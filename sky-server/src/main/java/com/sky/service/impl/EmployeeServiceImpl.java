@@ -103,4 +103,18 @@ public class EmployeeServiceImpl implements EmployeeService {
         return new PageResult(total,result);
     }
 
+    /**
+     * 启用禁用账号
+     * @param status
+     * @param id
+     */
+    @Override
+    public void status(Integer status, Long id) {
+        Employee.EmployeeBuilder employee = Employee.builder()
+                .status(status)
+                .id(id);
+
+        employeeMapper.update(employee);
+    }
+
 }

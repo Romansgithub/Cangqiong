@@ -18,4 +18,6 @@ public interface EmployeeService {
     void add(EmployeeDTO employeeDTO);
 
     PageResult PageQuery(EmployeePageQueryDTO employeePageQueryDTO);
+
+    void status(Integer status, Long id);
 }

@@ -98,4 +98,19 @@ public class EmployeeController {
         PageResult pageResult = employeeService.PageQuery(employeePageQueryDTO);
         return Result.success(pageResult);
     }
+
+    /**
+     * 启用禁用账号
+     * @param status
+     * @param id
+     * @return
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation("启用禁用账号")
+    public Result status(@PathVariable Integer status,Long id)
+    {
+        log.info("启用禁用账号:{},{}",id,status);
+        employeeService.status(status,id);
+        return Result.success();
+    }
 }
